@@ -995,6 +995,11 @@ public class CompactOrbsPlugin extends Plugin implements KeyListener
 			case MINIMAP:
 				clientThread.invokeLater(() ->
 				{
+					if (manager.isFixedMode())
+					{
+						return;
+					}
+
 					manager.onMinimapToggle();
 					if (manager.minimapButton != null)
 					{

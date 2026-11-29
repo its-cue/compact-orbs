@@ -625,32 +625,22 @@ public class CompactOrbsManager
 		}
 	}
 
-	//create the compass frame and toggle buttons, clearing them if the parent id changed,
-	//and only creating widgets if missing from the current parent
 	public void createCustomChildren()
 	{
-		if (isMinimapMinimized)
-		{
-			return;
-		}
-
 		Widget parent = widgetManager.getOrbsParent();
-		if (parent == null)
+		boolean parentChanged = isMinimapMinimized || minimapButton != null && minimapButton.getParent() != parent;
+		if (parent == null || parentChanged)
 		{
-			minimapButton = null;
-			compassFrame = null;
+			clearMinimapButton();
+			clearCompassFrame();
 			return;
-		}
-
-		if (minimapButton != null && minimapButton.getParent() != parent)
-		{
-			minimapButton = null;
 		}
 
 		if (minimapButton == null)
 		{
 			minimapButton = widgetManager.createMinimapButton(parent);
 			minimapButton.setAction(MenuOp.OP_INDEX_0, buildToggleOp(isMinimapHidden(), MenuOp.MINIMAP_OP));
+			final Widget button = minimapButton;
 			minimapButton.setOnOpListener(
 				(JavaScriptCallback) e ->
 				{
@@ -660,7 +650,7 @@ public class CompactOrbsManager
 							if (!isFixedMode())
 							{
 								onMinimapToggle();
-								minimapButton.setSpriteId(widgetManager.getSpriteId(!isMinimapHidden()));
+								button.setSpriteId(widgetManager.getSpriteId(!isMinimapHidden()));
 							}
 							break;
 
@@ -673,32 +663,44 @@ public class CompactOrbsManager
 					}
 				}
 			);
-			minimapButton.setOnMouseOverListener((JavaScriptCallback) e -> minimapButton.setOpacity(Layout.OPACITY_HOVER));
-			minimapButton.setOnMouseLeaveListener((JavaScriptCallback) e -> minimapButton.setOpacity(Layout.OPACITY));
+			minimapButton.setOnMouseOverListener((JavaScriptCallback) e -> button.setOpacity(Layout.OPACITY_HOVER));
+			minimapButton.setOnMouseLeaveListener((JavaScriptCallback) e -> button.setOpacity(Layout.OPACITY));
 		}
 
-		//compass frame moved to the compass container
-		parent = client.getWidget(isClassicResizable() ? Classic.COMPASS_PARENT : Modern.COMPASS_PARENT);
+		parent = isFixedMode() ? null : client.getWidget(isClassicResizable() ? Classic.COMPASS_PARENT : Modern.COMPASS_PARENT);
 		if (parent == null)
 		{
-			if (compassFrame != null)
+			clearCompassFrame();
+		}
+		else
+		{
+			if (compassFrame == null)
 			{
-				compassFrame = null;
+				compassFrame = widgetManager.createCompassFrame(parent);
 			}
-			return;
-		}
-
-		if (compassFrame != null && compassFrame.getParent() != parent || isFixedMode())
-		{
-			compassFrame = null;
-		}
-
-		if (compassFrame == null && !isFixedMode())
-		{
-			compassFrame = widgetManager.createCompassFrame(parent);
 		}
 
 		updateCustomChildren();
+	}
+
+	private void clearMinimapButton()
+	{
+		if (minimapButton != null)
+		{
+			log.debug("removing the minimap toggle button, {} - [{}]:[{}]", minimapButton, minimapButton.getId(), minimapButton.getIndex());
+			widgetManager.clearChild(minimapButton);
+			minimapButton = null;
+		}
+	}
+
+	private void clearCompassFrame()
+	{
+		if (compassFrame != null)
+		{
+			log.debug("removing the compact compass frame, {} - [{}]:[{}]", compassFrame, compassFrame.getId(), compassFrame.getIndex());
+			widgetManager.clearChild(compassFrame);
+			compassFrame = null;
+		}
 	}
 
 	public void updateCustomChildren()
@@ -769,8 +771,8 @@ public class CompactOrbsManager
 	//clear any created children and reset previous parent id
 	void clearCustomChildren()
 	{
-		widgetManager.clearChild(minimapButton);
-		widgetManager.clearChild(compassFrame);
+		clearMinimapButton();
+		clearCompassFrame();
 
 		configureMinimapOverlayContainer(false);
 		final Widget parent = client.getWidget(MinimapOverlay.UNIVERSE);
@@ -787,9 +789,6 @@ public class CompactOrbsManager
 		overlayMinimapFrame = null;
 		overlayLogoutXStone = null;
 		overlayLogoutXIcon = null;
-
-		minimapButton = null;
-		compassFrame = null;
 	}
 
 	//initial setup for the minimap overlay
