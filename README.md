@@ -106,10 +106,17 @@
 
 <br/>
 
-### Anchor / Offset
-- `anchor` determines where preset-layouts are positioned within the container and the direction used by `reordering`.
+### Vertical Offset
+- Adjust the compact layout by a specified value (only if `anchor` is set to `bottom`).
 
-- `vertical-offset` adjusts the layout by the specified value if its `anchor` is set to `bottom`.
+  ![](https://imgur.com/1KUKvqN.gif)
+
+<br/>
+
+### Anchor (Vertical / Horizontal)
+- Determines where the preset layouts are positioned within the movable container and the direction used by `reordering`.
+
+  ![](https://imgur.com/UidBFtI.gif)
 
 <br/>
 
