@@ -143,7 +143,6 @@ public class CompactOrbsConstants
 			public static final String SNAPCORNER_CONFIG_LOCATION = "_location";
 			public static final String SNAPCORNER_CONFIG_PREFERRED_LOCATION = "_preferredLocation";
 			public static final String CORNER_OVERLAY_PREFIX = "CornerOverlay_";
-			public static final String DRAG_HOTKEY = "dragHotkey";
 
 			public static final String RESOURCE_PACKS_PLUGIN = "resourcepacksplugin";
 

@@ -72,6 +72,7 @@ import net.runelite.api.HitsplatID;
 import net.runelite.api.ItemContainer;
 import net.runelite.api.events.AnimationChanged;
 import net.runelite.api.events.ClientTick;
+import net.runelite.api.events.FocusChanged;
 import net.runelite.api.events.GameStateChanged;
 import net.runelite.api.events.GameTick;
 import net.runelite.api.events.HitsplatApplied;
@@ -86,6 +87,7 @@ import net.runelite.api.gameval.InventoryID;
 import net.runelite.api.gameval.ItemID;
 import net.runelite.client.callback.ClientThread;
 import net.runelite.client.config.ConfigManager;
+import net.runelite.client.config.RuneLiteConfig;
 import net.runelite.client.eventbus.Subscribe;
 import net.runelite.client.events.ConfigChanged;
 import net.runelite.client.events.PluginChanged;
@@ -164,6 +166,9 @@ public class CompactOrbsPlugin extends Plugin implements KeyListener
 
 	@Inject
 	private PluginManager pluginManager;
+
+	@Inject
+	private RuneLiteConfig runeLiteConfig;
 
 	@Inject
 	private SpecTrackerOrb specTrackerOrb;
@@ -953,7 +958,7 @@ public class CompactOrbsPlugin extends Plugin implements KeyListener
 	public void keyPressed(KeyEvent e)
 	{
 		//will only get set if the native hotkey is a special character (non-special get consumed)
-		if (manager.getNativeDragHotkey().matches(e))
+		if (runeLiteConfig.dragHotkey().matches(e))
 		{
 			manager.isNativeDragActive = true;
 		}
@@ -995,11 +1000,6 @@ public class CompactOrbsPlugin extends Plugin implements KeyListener
 			case MINIMAP:
 				clientThread.invokeLater(() ->
 				{
-					if (manager.isFixedMode())
-					{
-						return;
-					}
-
 					manager.onMinimapToggle();
 					if (manager.minimapButton != null)
 					{
@@ -1021,7 +1021,20 @@ public class CompactOrbsPlugin extends Plugin implements KeyListener
 	@Override
 	public void keyReleased(KeyEvent e)
 	{
-		if (manager.getNativeDragHotkey().matches(e))
+		if (runeLiteConfig.dragHotkey().matches(e))
+		{
+			manager.isNativeDragActive = false;
+			if (manager.isFloating())
+			{
+				snapcorner.cornerOverlay = null;
+			}
+		}
+	}
+
+	@Subscribe
+	public void onFocusChanged(FocusChanged event)
+	{
+		if (!event.isFocused() && manager.isNativeDragActive)
 		{
 			manager.isNativeDragActive = false;
 			if (manager.isFloating())

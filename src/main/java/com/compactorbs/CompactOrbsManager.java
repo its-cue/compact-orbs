@@ -1662,11 +1662,6 @@ public class CompactOrbsManager
 		}
 	}
 
-	public Keybind getNativeDragHotkey()
-	{
-		return configManager.getConfiguration(ConfigGroup.Core.RUNELITE, ConfigKeys.Core.DRAG_HOTKEY, Keybind.class);
-	}
-
 	public boolean hasGraphicsReset()
 	{
 		final BufferProvider provider = client.getBufferProvider();
