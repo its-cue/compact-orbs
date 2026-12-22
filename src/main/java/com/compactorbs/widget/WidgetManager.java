@@ -620,6 +620,7 @@ public class WidgetManager
 			.setXPositionMode(WidgetPositionMode.ABSOLUTE_RIGHT)
 			.setYPositionMode(WidgetPositionMode.ABSOLUTE_TOP);
 		widget.setNoClickThrough(true);
+		widget.revalidate();
 		return widget;
 	}
 
