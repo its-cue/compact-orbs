@@ -47,6 +47,8 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
+import lombok.Setter;
+import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.Client;
 import net.runelite.api.EquipmentInventorySlot;
 import net.runelite.api.Item;
@@ -57,8 +59,10 @@ import net.runelite.api.widgets.Widget;
 import net.runelite.client.ui.FontManager;
 import net.runelite.client.ui.overlay.Overlay;
 import net.runelite.client.ui.overlay.OverlayLayer;
+import net.runelite.client.ui.overlay.OverlayManager;
 import net.runelite.client.ui.overlay.OverlayPosition;
 
+@Slf4j
 @Singleton
 public class SpecTrackerOrb extends Overlay
 {
@@ -100,6 +104,14 @@ public class SpecTrackerOrb extends Overlay
 	private boolean weaponHasSpec;
 	private boolean shieldHasSpec;
 	private boolean shouldShow;
+
+	@Getter
+	@Setter
+	private boolean minimapHidden;
+
+	@Getter
+	@Setter
+	private boolean fixedMode;
 
 	@Getter
 	@RequiredArgsConstructor
@@ -173,7 +185,8 @@ public class SpecTrackerOrb extends Overlay
 	@Override
 	public String getName()
 	{
-		return OVERLAY_PREFIX + "SPEC_TRACKER_ORB";
+		final String name = OVERLAY_PREFIX + "SPEC_TRACKER_ORB";
+		return isFixedMode() ? name + "_fixed" : isMinimapHidden() ? name + "_compact" : name;
 	}
 
 	@Override
@@ -478,4 +491,27 @@ public class SpecTrackerOrb extends Overlay
 		//non-transparent pixel counts as part of the orb
 		return (image.getRGB(x, y) >>> 24) != 0;
 	}
+
+	//change the overlay based on the current layout (vanilla, compact, or fixed)
+	public void updateByLayout(OverlayManager overlayManager)
+	{
+		if (!config.showSpecTrackerOrb() ||
+			(isFixedMode() == manager.isFixedMode() &&
+				isMinimapHidden() == manager.isMinimapHidden()))
+		{
+			return;
+		}
+
+		//since positions are saved to the config by name, removing the overlay, updating the state,
+		//and re-adding it should load the desired positions via getName()
+
+		overlayManager.remove(this);
+
+		this.setFixedMode(manager.isFixedMode());
+		this.setMinimapHidden(manager.isMinimapHidden());
+
+		overlayManager.add(this);
+		log.debug("updating Spec tracker: {}", getName());
+	}
+
 }

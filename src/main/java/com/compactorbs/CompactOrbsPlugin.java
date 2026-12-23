@@ -193,9 +193,13 @@ public class CompactOrbsPlugin extends Plugin implements KeyListener
 		//regen meter (core replacement)
 		overlayManager.add(regenMeterOverlay);
 
-		//regen meter (sra qol alternative)
+		//spec tracker (sra qol alternative)
 		overlayManager.add(specTrackerOrb);
-		clientThread.invoke(specTrackerOrb::updateWorn);
+		clientThread.invoke(() ->
+		{
+			specTrackerOrb.updateWorn();
+			specTrackerOrb.updateByLayout(overlayManager);
+		});
 
 		//floating layout
 		for (TargetWidget orb : CompactOrbsManager.FLOATING_TARGETS)
@@ -353,6 +357,9 @@ public class CompactOrbsPlugin extends Plugin implements KeyListener
 				{
 					editManager.toggleEditMode(false);
 				}
+
+				//probably better to use onResizableChanged, but this works fine
+				specTrackerOrb.updateByLayout(overlayManager);
 				break;
 
 			case Script.TOPLEVEL_REDRAW:
@@ -716,6 +723,10 @@ public class CompactOrbsPlugin extends Plugin implements KeyListener
 
 			switch (key)
 			{
+				case ConfigKeys.MINIMAP:
+					clientThread.invokeLater(() -> specTrackerOrb.updateByLayout(overlayManager));
+					break;
+
 				case ConfigKeys.DETACH_UTILITY_ORBS:
 					clientThread.invokeLater(() ->
 					{
@@ -833,7 +844,11 @@ public class CompactOrbsPlugin extends Plugin implements KeyListener
 				case ConfigKeys.SPEC_QOL_RONDACHE_ORB_COLOR:
 				case ConfigKeys.SPEC_QOL_RONDACHE_ORB_EMPTY_COLOR:
 				case ConfigKeys.SPEC_QOL_RONDACHE_ORB_REGEN_COLOR:
-					clientThread.invokeLater(() -> specTrackerOrb.updateWorn());
+					clientThread.invokeLater(() ->
+					{
+						specTrackerOrb.updateWorn();
+						specTrackerOrb.updateByLayout(overlayManager);
+					});
 					break;
 
 				case ConfigKeys.VERTICAL_Y_ADJUSTMENT:
