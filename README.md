@@ -15,7 +15,7 @@
         - small options include; `text-only`, `icon-only`, or `both`
     - customize the displayed texts; color, shadow color, and shadow-type (original or outlined)
     - compatible with resource packs
-    - drag to reposition
+    - drag to reposition (can be repositioned separately across: `fixed`, `resizable (vanilla)`, `compact-view`)
     - **other**:
         - option to hide the native spec bar meter
         - **recommended**: disable the `Regeneration Meter` plugins spec meter when using: `Show spec regen meter`
