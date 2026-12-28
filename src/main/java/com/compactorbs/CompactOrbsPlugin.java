@@ -54,6 +54,7 @@ import com.compactorbs.widget.overlay.DetachedHandler;
 import com.compactorbs.widget.overlay.DetachedMinimap;
 import com.compactorbs.widget.overlay.DetachedOrb;
 import com.compactorbs.widget.overlay.SnapCorner;
+import com.compactorbs.widget.overlay.compact.OrbText;
 import com.compactorbs.widget.overlay.spec.RegenMeterOverlay;
 import com.compactorbs.widget.overlay.spec.SpecTrackerListener;
 import com.compactorbs.widget.overlay.spec.SpecTrackerOrb;
@@ -210,6 +211,15 @@ public class CompactOrbsPlugin extends Plugin implements KeyListener
 			manager.floatingOverlay.putIfAbsent(overlay.getName(), overlay);
 			overlayManager.add(overlay);
 		}
+
+		//compact data orb text
+		for (TargetWidget orb : Orbs.SWAPPABLE_ORBS)
+		{
+			var overlay = new OrbText(client, manager, config, orb);
+			manager.compactDataOrbs.putIfAbsent(overlay.getName(), overlay);
+			overlayManager.add(overlay);
+		}
+
 		keyManager.registerKeyListener(this);
 		mouseManager.registerMouseListener(dragListener);
 		mouseManager.registerMouseListener(specTrackerListener);
@@ -237,6 +247,12 @@ public class CompactOrbsPlugin extends Plugin implements KeyListener
 			overlayManager.remove(overlay)
 		);
 		manager.floatingOverlay.clear();
+
+		//compact data orb text
+		manager.compactDataOrbs.values().forEach(overlay ->
+			overlayManager.remove(overlay)
+		);
+		manager.compactDataOrbs.clear();
 
 		snapcorner.clear();
 		keyManager.unregisterKeyListener(this);
@@ -349,6 +365,12 @@ public class CompactOrbsPlugin extends Plugin implements KeyListener
 		{
 			case Script.GRAPHIC_SWAPPER:
 				manager.resolveOrbFrameMismatch();
+			case Script.ORBS_UPDATE_HEALTH:
+			case Script.ORBS_UPDATE_PRAYER:
+			case Script.ORBS_UPDATE_RUN:
+			case Script.ORBS_UPDATE_SPEC:
+				//compact data orbs
+				manager.replaceOrbFrame(scriptId);
 				break;
 
 			case Script.TOPLEVEL_SUBCHANGE:
@@ -384,6 +406,9 @@ public class CompactOrbsPlugin extends Plugin implements KeyListener
 				}
 				//looks like the script might be deleting the noclick child (via script 8086?)
 				manager.updateOrbNoClickThrough(Orbs.SPEC_ORB_CONTAINER);
+
+				//clicking the spec button (side panel) needs to also replace the orb frame if enabled
+				manager.replaceOrbFrame(scriptId);
 				break;
 
 			case Script.ORBS_UPDATE_SPECENERGY_METER:
@@ -587,6 +612,8 @@ public class CompactOrbsPlugin extends Plugin implements KeyListener
 				manager.hideAllOrbsByConfig();
 				manager.hideMinimapOnTabClose(config.hideMinimapWithSidePanel());
 				specTrackerOrb.updateWorn();
+
+				manager.buildCompactDataOrbs(false);
 				break;
 
 			case Widgets.MinimapOverlay.UNIVERSE >> 16:
@@ -869,6 +896,21 @@ public class CompactOrbsPlugin extends Plugin implements KeyListener
 							//compass
 							widgetManager.remapTargets(Minimap.MODERN_MAP_MINIMAP, Minimap.CLASSIC_MAP_MINIMAP);
 						}
+					});
+					break;
+
+				case ConfigKeys.ORB_OPTIONS_HP_STYLE:
+				case ConfigKeys.ORB_OPTIONS_HP_TEXT_POS:
+				case ConfigKeys.ORB_OPTIONS_PRAY_STYLE:
+				case ConfigKeys.ORB_OPTIONS_PRAY_TEXT_POS:
+				case ConfigKeys.ORB_OPTIONS_RUN_STYLE:
+				case ConfigKeys.ORB_OPTIONS_RUN_TEXT_POS:
+				case ConfigKeys.ORB_OPTIONS_SPEC_STYLE:
+				case ConfigKeys.ORB_OPTIONS_SPEC_TEXT_POS:
+					clientThread.invokeLater(() ->
+					{
+						manager.buildCompactDataOrbs(false);
+						manager.updateNoClickThrough();
 					});
 					break;
 

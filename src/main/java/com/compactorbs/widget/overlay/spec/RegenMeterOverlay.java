@@ -27,13 +27,13 @@
 package com.compactorbs.widget.overlay.spec;
 
 import com.compactorbs.CompactOrbsConfig;
+import com.compactorbs.CompactOrbsConfig.OrbDisplayMode;
 import com.compactorbs.CompactOrbsConstants.RegenMeter;
 import com.compactorbs.CompactOrbsConstants.Sprite;
 import com.compactorbs.CompactOrbsConstants.Widgets;
 import com.compactorbs.CompactOrbsManager;
 import com.compactorbs.util.OrbUtil;
 import static com.compactorbs.widget.overlay.spec.SpecTrackerOrb.ORB_SIZE;
-import com.compactorbs.widget.overlay.spec.SpecTrackerOrb.OrbDisplayMode;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics2D;

@@ -48,6 +48,11 @@ public interface TargetWidget
 		return -1;
 	}
 
+	default int getTextId()
+	{
+		return -1;
+	}
+
 	default int getIndicatorId()
 	{
 		return -1;

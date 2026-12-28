@@ -28,6 +28,8 @@
 package com.compactorbs.widget.overlay.spec;
 
 import com.compactorbs.CompactOrbsConfig;
+import com.compactorbs.CompactOrbsConfig.OrbDisplayMode;
+import com.compactorbs.CompactOrbsConfig.OrbTextShadowStyle;
 import static com.compactorbs.CompactOrbsConstants.ConfigKeys.OVERLAY_PREFIX;
 import com.compactorbs.CompactOrbsConstants.Enum;
 import com.compactorbs.CompactOrbsConstants.InventoryId;
@@ -46,7 +48,6 @@ import java.awt.image.BufferedImage;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 import lombok.Getter;
-import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.Client;
@@ -91,8 +92,6 @@ public class SpecTrackerOrb extends Overlay
 	private double snapshotPercent = -1;
 	private boolean redraw = true;
 
-	private static final int WIDTH = 57;
-	private static final int HEIGHT = 34;
 	public static final int ORB_SIZE = 26;
 
 	private int energy;
@@ -112,65 +111,6 @@ public class SpecTrackerOrb extends Overlay
 	@Getter
 	@Setter
 	private boolean fixedMode;
-
-	@Getter
-	@RequiredArgsConstructor
-	public enum OrbDisplayMode
-	{
-		VANILLA("Original", 27, 4, WIDTH, HEIGHT, 0),
-		SMALL_TEXT("Compact (text)", 0, 0, HEIGHT, HEIGHT, 4),
-		SMALL_ICON("Compact (icon)", 0, 0, HEIGHT, HEIGHT, 4),
-		SMALL_BOTH("Compact (both)", 0, 0, HEIGHT, HEIGHT, 4);
-
-		final String name;
-		final int x;
-		final int y;
-		final int width;
-		final int height;
-		final int offset;
-
-		@Override
-		public String toString()
-		{
-			return name;
-		}
-
-		public boolean isVanilla()
-		{
-			return this == VANILLA;
-		}
-
-		public boolean isSmallBoth()
-		{
-			return this == SMALL_BOTH;
-		}
-
-		public boolean showsIcon()
-		{
-			return this != SMALL_TEXT;
-		}
-
-		public boolean showsText()
-		{
-			return this != SMALL_ICON;
-		}
-	}
-
-	@RequiredArgsConstructor
-	public enum OrbTextShadowStyle
-	{
-		VANILLA("Vanilla"),
-		OUTLINE("Outline"),
-		OUTLINE_THICK("Outline (thick)");
-
-		private final String name;
-
-		@Override
-		public String toString()
-		{
-			return name;
-		}
-	}
 
 	@Inject
 	public SpecTrackerOrb()

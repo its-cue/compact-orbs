@@ -80,6 +80,26 @@ public class CompactOrbsConstants
 		public static final String ENABLE_ORB_SWAPPING = "enableOrbSwapping";
 		public static final String HIDE_MINIMAP_WITH_SIDE_PANEL = "hideMinimapWithSidePanel";
 		public static final String SHOW_LAYOUT_WHEN_MINIMAP_IS_HIDDEN = "showLayoutWhenMinimapIsHidden";
+
+		//Orb options
+		public static final String ORB_OPTIONS_FONT_TYPE = "orbOptionsFontType";
+		public static final String ORB_OPTIONS_TEXT_OPACITY = "orbOptionsTextOpacity";
+		public static final String ORB_OPTIONS_TEXT_OFFSET = "orbOptionsTextPadding";
+		public static final String ORB_OPTIONS_TEXT_OUTLINE = "orbOptionsTextOutline";
+		public static final String ORB_OPTIONS_USE_CUSTOM_COLORS = "orbOptionsUseCustomColors";
+		public static final String ORB_OPTIONS_HP_STYLE = "orbOptionsHPStyle";
+		public static final String ORB_OPTIONS_HP_TEXT_POS = "orbOptionsHPTextLocation";
+		public static final String ORB_OPTIONS_HP_TEXT_COL = "orbOptionsHPTextColor";
+		public static final String ORB_OPTIONS_PRAY_STYLE = "orbOptionsPrayStyle";
+		public static final String ORB_OPTIONS_PRAY_TEXT_POS = "orbOptionsPrayTextLocation";
+		public static final String ORB_OPTIONS_PRAY_TEXT_COL = "orbOptionsPrayTextColor";
+		public static final String ORB_OPTIONS_RUN_STYLE = "orbOptionsRunStyle";
+		public static final String ORB_OPTIONS_RUN_TEXT_POS = "orbOptionsRunTextLocation";
+		public static final String ORB_OPTIONS_RUN_TEXT_COL = "orbOptionsRunTextColor";
+		public static final String ORB_OPTIONS_SPEC_STYLE = "orbOptionsSpecStyle";
+		public static final String ORB_OPTIONS_SPEC_TEXT_POS = "orbOptionsSpecTextLocation";
+		public static final String ORB_OPTIONS_SPEC_TEXT_COL = "orbOptionsSpecTextColor";
+
 		public static final String HIDE_SPEC_ENERGY_METER = "hideSpecEnergyBars";
 		public static final String SHOW_SPEC_REGEN_METER = "showSpecRegenMeter";
 		public static final String APPLY_COLORS_TO_NATIVE_SPEC = "applyColorsToNativeSpec";
@@ -211,8 +231,10 @@ public class CompactOrbsConstants
 		//script that swaps a graphic with another, ex: for orb frame hovering
 		public static final int GRAPHIC_SWAPPER = 44;
 
-		//scripts related to noclickthrough updating
-		//public static final int ORBS_UPDATE_HEALTH = 446;
+		public static final int ORBS_UPDATE_HEALTH = 446;
+		public static final int ORBS_UPDATE_PRAYER = 82;
+		public static final int ORBS_UPDATE_RUN = 447;
+		public static final int ORBS_UPDATE_SPEC = 2792;
 		public static final int ORBS_UPDATE_SPECENERGY = 2069;
 		public static final int ORBS_UPDATE_SPECENERGY_METER = 10160;
 
@@ -484,6 +506,10 @@ public class CompactOrbsConstants
 		public static final int SPEC_ORB_INDICATOR_OPACITY = 50;
 		public static final int EDIT_MODE_HIDDEN_OPACITY = 160;
 		public static final int EDIT_MODE_BACKGROUND_OPACITY = 220;
+
+		//orb dimensions
+		public static final int ORB_WIDTH = 57;
+		public static final int ORB_HEIGHT = 34;
 	}
 
 	public static final class MenuOp
@@ -538,7 +564,7 @@ public class CompactOrbsConstants
 		public static final int FRAME = SpriteID.OrbFrame.FRAME;
 		public static final int FRAME_HOVERED = SpriteID.OrbFrame.FRAME_HOVERED;
 		public static final int FRAME_SMALL = SpriteID.Ring34._0;
-		//public static final int FRAME_SMALL_HOVERED = SpriteID.Ring34._1;
+		public static final int FRAME_SMALL_HOVERED = SpriteID.Ring34._1;
 
 		//the spec orb filler used for non-specs
 		public static final int RUN_INDICATOR = SpriteID.OrbFiller.RUN;
@@ -585,12 +611,14 @@ public class CompactOrbsConstants
 			public static final int HP_ORB = InterfaceID.Orbs.ORB_HEALTH;
 			public static final int HP_ORB_BACKING = InterfaceID.Orbs.HEALTH_BACKING;
 			public static final int HP_ORB_BUTTON = InterfaceID.Orbs.HEALTHBUTTON;
+			public static final int HP_ORB_TEXT = InterfaceID.Orbs.HEALTH_TEXT;
 			public static final int HP_ORB_INDICATOR = InterfaceID.Orbs.HEALTH_INDICATOR;
 			public static final int HP_ORB_ICON = InterfaceID.Orbs.ORB_HEALTH_HEART_ICON;
 			public static final int HP_ORB_EMPTY = InterfaceID.Orbs.HEALTH_EMPTY_CONTENTS;
 
 			public static final int PRAY_ORB = InterfaceID.Orbs.ORB_PRAYER;
 			public static final int PRAY_ORB_BACKING = InterfaceID.Orbs.PRAYER_BACKING;
+			public static final int PRAY_ORB_TEXT = InterfaceID.Orbs.PRAYER_TEXT;
 			public static final int PRAY_ORB_BUTTON = InterfaceID.Orbs.PRAYERBUTTON;
 			public static final int PRAY_ORB_INDICATOR = InterfaceID.Orbs.PRAYER_INDICATOR;
 			public static final int PRAY_ORB_ICON = InterfaceID.Orbs.PRAYER_ICON;
@@ -598,6 +626,7 @@ public class CompactOrbsConstants
 
 			public static final int RUN_ORB = InterfaceID.Orbs.ORB_RUNENERGY;
 			public static final int RUN_ORB_BACKING = InterfaceID.Orbs.RUNENERGY_BACKING;
+			public static final int RUN_ORB_TEXT = InterfaceID.Orbs.RUNENERGY_TEXT;
 			public static final int RUN_ORB_BUTTON = InterfaceID.Orbs.RUNBUTTON;
 			public static final int RUN_ORB_INDICATOR = InterfaceID.Orbs.RUNENERGY_INDICATOR;
 			public static final int RUN_ORB_ICON = InterfaceID.Orbs.RUNENERGY_ICON;
@@ -605,6 +634,7 @@ public class CompactOrbsConstants
 
 			public static final int SPEC_ORB = InterfaceID.Orbs.ORB_SPECENERGY;
 			public static final int SPEC_ORB_BACKING = InterfaceID.Orbs.SPECENERGY_BACKING;
+			public static final int SPEC_ORB_TEXT = InterfaceID.Orbs.SPECENERGY_TEXT;
 			public static final int SPEC_ORB_BUTTON = InterfaceID.Orbs.SPECBUTTON;
 			public static final int SPEC_ORB_INDICATOR = InterfaceID.Orbs.SPECENERGY_INDICATOR;
 			public static final int SPEC_ORB_ICON = InterfaceID.Orbs.SPECENERGY_ICON;

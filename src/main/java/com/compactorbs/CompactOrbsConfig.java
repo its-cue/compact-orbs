@@ -28,8 +28,9 @@ package com.compactorbs;
 import static com.compactorbs.CompactOrbsConstants.ConfigGroup.GROUP_NAME;
 import com.compactorbs.CompactOrbsConstants.ConfigKeys;
 import com.compactorbs.CompactOrbsConstants.Layout;
+import static com.compactorbs.CompactOrbsConstants.Layout.ORB_HEIGHT;
+import static com.compactorbs.CompactOrbsConstants.Layout.ORB_WIDTH;
 import com.compactorbs.widget.elements.Orbs;
-import com.compactorbs.widget.overlay.spec.SpecTrackerOrb;
 import java.awt.Color;
 import java.awt.event.KeyEvent;
 import lombok.Getter;
@@ -39,12 +40,18 @@ import net.runelite.client.config.Config;
 import net.runelite.client.config.ConfigGroup;
 import net.runelite.client.config.ConfigItem;
 import net.runelite.client.config.ConfigSection;
+import net.runelite.client.config.FontType;
 import net.runelite.client.config.Keybind;
 import net.runelite.client.config.Range;
+import net.runelite.client.config.Units;
 
 @ConfigGroup(GROUP_NAME)
 public interface CompactOrbsConfig extends Config
 {
+	String LINE =
+		"<table width='100%' cellpadding='0' cellspacing='0'>" +
+			"<tr><td bgcolor='#4D4D4D' style='font-size: 0px; padding-top: 1px'></td></tr></table>";
+
 	enum HorizontalAnchor
 	{
 		LEFT, RIGHT;
@@ -95,6 +102,75 @@ public interface CompactOrbsConfig extends Config
 		MINIMAP,
 		DETACHED_MINIMAP,
 		EDIT_MODE
+	}
+
+	@Getter
+	@RequiredArgsConstructor
+	enum OrbDisplayMode
+	{
+		VANILLA("Original", 27, 4, ORB_WIDTH, ORB_HEIGHT, 0),
+		SMALL_TEXT("Compact (text)", 0, 0, ORB_HEIGHT, ORB_HEIGHT, 4),
+		SMALL_ICON("Compact (icon)", 0, 0, ORB_HEIGHT, ORB_HEIGHT, 4),
+		SMALL_BOTH("Compact (both)", 0, 0, ORB_HEIGHT, ORB_HEIGHT, 4);
+
+		final String name;
+		final int x;
+		final int y;
+		final int width;
+		final int height;
+		final int offset;
+
+		@Override
+		public String toString()
+		{
+			return name;
+		}
+
+		public boolean isVanilla()
+		{
+			return this == VANILLA;
+		}
+
+		public boolean isSmallBoth()
+		{
+			return this == SMALL_BOTH;
+		}
+
+		public boolean showsIcon()
+		{
+			return this != SMALL_TEXT;
+		}
+
+		public boolean showsText()
+		{
+			return this != SMALL_ICON;
+		}
+	}
+
+	@RequiredArgsConstructor
+	enum OrbTextShadowStyle
+	{
+		VANILLA("Vanilla"),
+		OUTLINE("Outline"),
+		OUTLINE_THICK("Outline (thick)");
+
+		private final String name;
+
+		@Override
+		public String toString()
+		{
+			return name;
+		}
+	}
+
+	@Getter
+	enum OrbTextPosition
+	{
+		DEFAULT,
+		ABOVE,
+		BELOW,
+		LEFT,
+		RIGHT
 	}
 
 	//visible on the config panel
@@ -223,7 +299,7 @@ public interface CompactOrbsConfig extends Config
 	@ConfigItem(
 		keyName = ConfigKeys.SHOW_LAYOUT_WHEN_MINIMAP_IS_HIDDEN,
 		name = "Show layout when maps hidden",
-		description = "Prevent `Floating`s native drag positioning while the minimap is visible, similar to the compact layouts. </br>" +
+		description = "Prevent `Floating`s native drag positioning while the minimap is visible, similar to the compact layouts. <br>" +
 			"Note: Orb swaps and custom positioning are left alone while the minimap is visible.",
 		section = layout,
 		position = 8
@@ -234,10 +310,290 @@ public interface CompactOrbsConfig extends Config
 	}
 
 	@ConfigSection(
+		name = "Orb Options",
+		description = "Change the orbs style, text position, and text color",
+		closedByDefault = true,
+		position = 2
+	)
+	String orb = "orb";
+
+	@ConfigItem(
+		keyName = ConfigKeys.ORB_OPTIONS_FONT_TYPE,
+		name = "Font",
+		description = "Change the font for the orb text, default: RuneScape Small",
+		section = orb,
+		position = 0
+	)
+	default FontType orbOptionsFont()
+	{
+		return FontType.SMALL;
+	}
+
+	@Range(max = 100)
+	@Units(Units.PERCENT)
+	@ConfigItem(
+		keyName = ConfigKeys.ORB_OPTIONS_TEXT_OPACITY,
+		name = "Text transparency",
+		description = "Adjust the transparency for all orb text <br>" +
+			"-Note: only applicable if a custom color isn't defined",
+		section = orb,
+		position = 1
+	)
+	default int orbOptionsTextOpacity()
+	{
+		return 100;
+	}
+
+	@Range(max = 12)
+	@ConfigItem(
+		keyName = ConfigKeys.ORB_OPTIONS_TEXT_OFFSET,
+		name = "Text offset",
+		description = "The gap between the orb and the text when repositioned (compact-only)",
+		section = orb,
+		position = 2
+	)
+	default int orbOptionsTextOffset()
+	{
+		return 2;
+	}
+
+	@ConfigItem(
+		keyName = ConfigKeys.ORB_OPTIONS_TEXT_OUTLINE,
+		name = "Enable outline",
+		description = "Outlines the orbs text",
+		section = orb,
+		position = 3
+	)
+	default boolean enableorbOptionsTextOutline()
+	{
+		return false;
+	}
+
+	@ConfigItem(
+		keyName = ConfigKeys.ORB_OPTIONS_USE_CUSTOM_COLORS,
+		name = "Use custom colors",
+		description = "Overrides the orbs default colors with the color below if applicable",
+		section = orb,
+		position = 4
+	)
+	default boolean enableorbOptionsCustomColors()
+	{
+		return false;
+	}
+
+	@ConfigItem(
+		keyName = "hpHeader",
+		name = "<html><body style='width: 160px; color: #ffffff;'>" +
+			LINE +
+			"<div style='text-align: center; margin-top: 4px; margin-bottom: 4px;'>Hitpoints</div>" +
+			LINE +
+			"</body></html>",
+		description = "",
+		section = orb,
+		position = 5
+	)
+	default void hpHeader()
+	{
+	}
+
+	@ConfigItem(
+		keyName = ConfigKeys.ORB_OPTIONS_HP_STYLE,
+		name = "Orb style",
+		description = "Change the style of the orb",
+		section = orb,
+		position = 6
+	)
+	default OrbDisplayMode dataOrbHPStyle()
+	{
+		return OrbDisplayMode.VANILLA;
+	}
+
+	@ConfigItem(
+		keyName = ConfigKeys.ORB_OPTIONS_HP_TEXT_POS,
+		name = "Text position",
+		description = "Change the orbs text position (compact-only)",
+		section = orb,
+		position = 7
+	)
+	default OrbTextPosition dataOrbHPTextLocation()
+	{
+		return OrbTextPosition.DEFAULT;
+	}
+
+	@Alpha
+	@ConfigItem(
+		keyName = ConfigKeys.ORB_OPTIONS_HP_TEXT_COL,
+		name = "Text color",
+		description = "Change the orbs text color (compact-only)",
+		section = orb,
+		position = 8
+	)
+	default Color dataOrbHPTextColor()
+	{
+		return null;
+	}
+
+	@ConfigItem(
+		keyName = "prayHeader",
+		name = "<html><body style='width: 160px; color: #ffffff;'>" +
+			LINE +
+			"<div style='text-align: center; margin-top: 4px; margin-bottom: 4px;'>Prayer</div>" +
+			LINE +
+			"</body></html>",
+		description = "",
+		section = orb,
+		position = 9
+	)
+	default void prayHeader()
+	{
+	}
+
+	@ConfigItem(
+		keyName = ConfigKeys.ORB_OPTIONS_PRAY_STYLE,
+		name = "Orb style",
+		description = "Change the style of the orb",
+		section = orb,
+		position = 10
+	)
+	default OrbDisplayMode dataOrbPrayStyle()
+	{
+		return OrbDisplayMode.VANILLA;
+	}
+
+	@ConfigItem(
+		keyName = ConfigKeys.ORB_OPTIONS_PRAY_TEXT_POS,
+		name = "Text position",
+		description = "Change the orbs text position (compact-only)",
+		section = orb,
+		position = 11
+	)
+	default OrbTextPosition dataOrbPrayTextLocation()
+	{
+		return OrbTextPosition.DEFAULT;
+	}
+
+	@Alpha
+	@ConfigItem(
+		keyName = ConfigKeys.ORB_OPTIONS_PRAY_TEXT_COL,
+		name = "Text color",
+		description = "Change the orbs text color (compact-only)",
+		section = orb,
+		position = 12
+	)
+	default Color dataOrbPrayTextColor()
+	{
+		return null;
+	}
+
+	@ConfigItem(
+		keyName = "runHeader",
+		name = "<html><body style='width: 160px; color: #ffffff;'>" +
+			LINE +
+			"<div style='text-align: center; margin-top: 4px; margin-bottom: 4px;'>Run Energy</div>" +
+			LINE +
+			"</body></html>",
+		description = "",
+		section = orb,
+		position = 13
+	)
+	default void runHeader()
+	{
+	}
+
+	@ConfigItem(
+		keyName = ConfigKeys.ORB_OPTIONS_RUN_STYLE,
+		name = "Orb style",
+		description = "Change the style of the orb",
+		section = orb,
+		position = 14
+	)
+	default OrbDisplayMode dataOrbRunStyle()
+	{
+		return OrbDisplayMode.VANILLA;
+	}
+
+	@ConfigItem(
+		keyName = ConfigKeys.ORB_OPTIONS_RUN_TEXT_POS,
+		name = "Text position",
+		description = "Change the orbs text position (compact-only)",
+		section = orb,
+		position = 15
+	)
+	default OrbTextPosition dataOrbRunTextLocation()
+	{
+		return OrbTextPosition.DEFAULT;
+	}
+
+	@Alpha
+	@ConfigItem(
+		keyName = ConfigKeys.ORB_OPTIONS_RUN_TEXT_COL,
+		name = "Text color",
+		description = "Change the orbs text color (compact-only)",
+		section = orb,
+		position = 16
+	)
+	default Color dataOrbRunTextColor()
+	{
+		return null;
+	}
+
+	@ConfigItem(
+		keyName = "specHeader",
+		name = "<html><body style='width: 160px; color: #ffffff;'>" +
+			LINE +
+			"<div style='text-align: center; margin-top: 4px; margin-bottom: 4px;'>Spec Energy</div>" +
+			LINE +
+			"</body></html>",
+		description = "",
+		section = orb,
+		position = 17
+	)
+	default void specHeader()
+	{
+	}
+
+	@ConfigItem(
+		keyName = ConfigKeys.ORB_OPTIONS_SPEC_STYLE,
+		name = "Orb style",
+		description = "Change the style of the orb",
+		section = orb,
+		position = 18
+	)
+	default OrbDisplayMode dataOrbSpecStyle()
+	{
+		return OrbDisplayMode.VANILLA;
+	}
+
+	@ConfigItem(
+		keyName = ConfigKeys.ORB_OPTIONS_SPEC_TEXT_POS,
+		name = "Text position",
+		description = "Change the orbs text position (compact-only)",
+		section = orb,
+		position = 19
+	)
+	default OrbTextPosition dataOrbSpecTextLocation()
+	{
+		return OrbTextPosition.DEFAULT;
+	}
+
+	@Alpha
+	@ConfigItem(
+		keyName = ConfigKeys.ORB_OPTIONS_SPEC_TEXT_COL,
+		name = "Text color",
+		description = "Change the orbs text color (compact-only)",
+		section = orb,
+		position = 20
+	)
+	default Color dataOrbSpecTextColor()
+	{
+		return null;
+	}
+
+	@ConfigSection(
 		name = "Toggle Button",
 		description = "",
 		closedByDefault = true,
-		position = 2
+		position = 3
 	)
 	String button = "button";
 
@@ -281,7 +637,7 @@ public interface CompactOrbsConfig extends Config
 		name = "Hotkey",
 		description = "",
 		closedByDefault = true,
-		position = 3
+		position = 4
 	)
 	String hotkey = "hotkey";
 
@@ -479,9 +835,9 @@ public interface CompactOrbsConfig extends Config
 		section = qol,
 		position = 8
 	)
-	default SpecTrackerOrb.OrbTextShadowStyle specTrackerOrbTextShadowStyle()
+	default OrbTextShadowStyle specTrackerOrbTextShadowStyle()
 	{
-		return SpecTrackerOrb.OrbTextShadowStyle.VANILLA;
+		return OrbTextShadowStyle.VANILLA;
 	}
 
 	@ConfigItem(
@@ -491,9 +847,9 @@ public interface CompactOrbsConfig extends Config
 		section = qol,
 		position = 9
 	)
-	default SpecTrackerOrb.OrbDisplayMode displayMode()
+	default OrbDisplayMode displayMode()
 	{
-		return SpecTrackerOrb.OrbDisplayMode.VANILLA;
+		return OrbDisplayMode.VANILLA;
 	}
 
 	@Alpha
@@ -630,7 +986,7 @@ public interface CompactOrbsConfig extends Config
 			"-You can access the plugin page by<br/>" +
 			"&nbsp;right-clicking the plugin name above<br/>" +
 			"&nbsp;and selecting `Support`" +
-			"<br/><br/><hr><br/>" +
+			"<br/><br/>" + LINE + "<br/>" +
 			"If you're experiencing issues,<br/>" +
 			"noticing conflicts with other plugins,<br/>" +
 			"or need general help, feel free<br/>" +

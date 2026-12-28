@@ -58,6 +58,7 @@ public enum Orbs implements TargetWidget
 		-1,
 		-1,
 		-1,
+		-1,
 		Map.of(
 			X, new SetValue(
 				Original.XP_DROPS_X,
@@ -78,6 +79,7 @@ public enum Orbs implements TargetWidget
 		-1,
 		-1,
 		Orb.HP_ORB_BACKING,
+		Orb.HP_ORB_TEXT,
 		Orb.HP_ORB_INDICATOR,
 		Orb.HP_ORB_BUTTON,
 		Orb.HP_ORB_ICON,
@@ -102,6 +104,7 @@ public enum Orbs implements TargetWidget
 		-1,
 		-1,
 		Orb.PRAY_ORB_BACKING,
+		Orb.PRAY_ORB_TEXT,
 		Orb.PRAY_ORB_INDICATOR,
 		Orb.PRAY_ORB_BUTTON,
 		Orb.PRAY_ORB_ICON,
@@ -126,6 +129,7 @@ public enum Orbs implements TargetWidget
 		-1,
 		-1,
 		Orb.RUN_ORB_BACKING,
+		Orb.RUN_ORB_TEXT,
 		Orb.RUN_ORB_INDICATOR,
 		Orb.RUN_ORB_BUTTON,
 		Orb.RUN_ORB_ICON,
@@ -150,6 +154,7 @@ public enum Orbs implements TargetWidget
 		-1,
 		-1,
 		Orb.SPEC_ORB_BACKING,
+		Orb.SPEC_ORB_TEXT,
 		Orb.SPEC_ORB_INDICATOR,
 		Orb.SPEC_ORB_BUTTON,
 		Orb.SPEC_ORB_ICON,
@@ -174,6 +179,7 @@ public enum Orbs implements TargetWidget
 		-1,
 		Script.ORBS_UPDATE_STORE,
 		Orb.STORE_ORB_BACKING,
+		-1,
 		Orb.STORE_ORB_INDICATOR,
 		-1,
 		Orb.STORE_ORB_ICON,
@@ -198,6 +204,7 @@ public enum Orbs implements TargetWidget
 		-1,
 		Script.ORBS_UPDATE_ACTIVITY,
 		Orb.ACTIVITY_ORB_BACKING,
+		-1,
 		Orb.ACTIVITY_ORB_INDICATOR,
 		-1,
 		Orb.ACTIVITY_ORB_ICON,
@@ -222,6 +229,7 @@ public enum Orbs implements TargetWidget
 		-1,
 		Script.WORLD_MAP_UPDATE,
 		Orb.WORLD_MAP_BACKING,
+		-1,
 		-1,
 		-1,
 		Orb.WORLD_MAP_ICON,
@@ -254,12 +262,14 @@ public enum Orbs implements TargetWidget
 		-1,
 		-1,
 		-1,
+		-1,
 		Map.of()
 	),
 	WIKI_ICON_CONTAINER(
 		Orb.WIKI_ICON,
 		-1,
 		Script.WIKI_ICON_UPDATE,
+		-1,
 		-1,
 		-1,
 		Orb.WIKI_ICON_VANILLA,
@@ -297,6 +307,7 @@ public enum Orbs implements TargetWidget
 		-1,
 		-1,
 		-1,
+		-1,
 		Map.of(
 			X_POSITION_MODE, new SetValue(
 				WidgetPositionMode.ABSOLUTE_CENTER,
@@ -312,6 +323,7 @@ public enum Orbs implements TargetWidget
 		Orb.WIKI_CONTAINER_VANILLA,
 		-1,
 		Script.WIKI_ICON_UPDATE,
+		-1,
 		-1,
 		-1,
 		-1,
@@ -341,6 +353,7 @@ public enum Orbs implements TargetWidget
 		-1,
 		-1,
 		-1,
+		-1,
 		Map.of(
 			X_POSITION_MODE, new SetValue(
 				WidgetPositionMode.ABSOLUTE_CENTER,
@@ -354,6 +367,7 @@ public enum Orbs implements TargetWidget
 	),
 	LOGOUT_X_ICON(
 		Modern.LOGOUT_X_ICON,
+		-1,
 		-1,
 		-1,
 		-1,
@@ -382,6 +396,7 @@ public enum Orbs implements TargetWidget
 	),
 	LOGOUT_X_STONE(
 		Modern.LOGOUT_X_STONE,
+		-1,
 		-1,
 		-1,
 		-1,
@@ -438,6 +453,7 @@ public enum Orbs implements TargetWidget
 	private final int arrayId;
 	private final int scriptId;
 	private final int backingId;
+	private final int textId;
 	private final int indicatorId;
 	private final int buttonId;
 	private final int iconId;

@@ -27,11 +27,16 @@ package com.compactorbs;
 
 import com.compactorbs.CompactOrbsConfig.HorizontalAnchor;
 import com.compactorbs.CompactOrbsConfig.HotkeyOptions;
+import com.compactorbs.CompactOrbsConfig.OrbDisplayMode;
+import com.compactorbs.CompactOrbsConfig.OrbTextPosition;
+import static com.compactorbs.CompactOrbsConfig.OrbTextPosition.DEFAULT;
 import com.compactorbs.CompactOrbsConfig.TogglePlacement;
 import com.compactorbs.CompactOrbsConfig.VerticalAnchor;
 import com.compactorbs.CompactOrbsConstants.ConfigGroup;
 import com.compactorbs.CompactOrbsConstants.ConfigKeys;
 import com.compactorbs.CompactOrbsConstants.Layout;
+import static com.compactorbs.CompactOrbsConstants.Layout.ORB_HEIGHT;
+import static com.compactorbs.CompactOrbsConstants.Layout.ORB_WIDTH;
 import com.compactorbs.CompactOrbsConstants.MenuOp;
 import com.compactorbs.CompactOrbsConstants.RegenMeter;
 import com.compactorbs.CompactOrbsConstants.Script;
@@ -60,6 +65,7 @@ import com.compactorbs.widget.layout.slot.SlotManager;
 import com.compactorbs.widget.overlay.DetachedHandler;
 import com.compactorbs.widget.overlay.DetachedOrb;
 import com.compactorbs.widget.overlay.SnapCorner;
+import com.compactorbs.widget.overlay.compact.OrbOptions;
 import com.compactorbs.widget.overlay.spec.SpecColorRegistry;
 import com.compactorbs.widget.overlay.spec.SpecOrbType;
 import java.util.HashMap;
@@ -215,6 +221,8 @@ public class CompactOrbsManager
 			Minimap.MODERN_MAP_MINIMAP
 		};
 
+	public final Map<String, Overlay> compactDataOrbs = new HashMap<>();
+
 	//on plugin startup
 	public void startup()
 	{
@@ -249,6 +257,8 @@ public class CompactOrbsManager
 
 		setupMinimapOverlay();
 		hideMinimapOnTabClose(config.hideMinimapWithSidePanel());
+
+		buildCompactDataOrbs(false);
 	}
 
 	//on plugin shutdown
@@ -279,6 +289,8 @@ public class CompactOrbsManager
 		isNativeDragActive = false;
 		detachedHandler.restore(true);
 		detachedHandler.addCoreOverlay();
+
+		buildCompactDataOrbs(true);
 
 		resetVisibility();
 		resetPositioning();
@@ -534,8 +546,9 @@ public class CompactOrbsManager
 			(enableOrbSwapping && (isCompactLayout() && !getCurrentLayout().isCustomLayout()));
 
 		boolean vanilla = isFloating() ? !isOverlayOrbDetached(target) : !isMinimapHidden();
+		final boolean compact = !getDataOrbStyle(target).isVanilla();
 
-		if (vanilla)
+		if (vanilla || compact)
 		{
 			widgetManager.setNoClickThrough(target.getComponentId(), false);
 			handleVanillaNoClickThrough(target, enabled);
@@ -621,6 +634,121 @@ public class CompactOrbsManager
 			if (!hovering && spriteId == Sprite.FRAME_HOVERED)
 			{
 				backing.setSpriteId(Sprite.FRAME);
+			}
+		}
+	}
+
+	public OrbDisplayMode getDataOrbStyle(TargetWidget target)
+	{
+		return OrbOptions.get(target.getComponentId()).getMode().apply(config);
+	}
+
+	public OrbTextPosition getDataOrbTextPos(TargetWidget target)
+	{
+		return OrbOptions.get(target.getComponentId()).getLocation().apply(config);
+	}
+
+	private int getOrbBackingByScriptId(int scriptId)
+	{
+		switch (scriptId)
+		{
+			case Script.ORBS_UPDATE_HEALTH:
+				return Orbs.HP_ORB_CONTAINER.getBackingId();//id - 9;
+			case Script.ORBS_UPDATE_PRAYER:
+				return Orbs.PRAYER_ORB_CONTAINER.getBackingId();//client.getIntStack()[2] - 1;
+			case Script.ORBS_UPDATE_RUN:
+				return Orbs.RUN_ORB_CONTAINER.getBackingId();//id - 6;
+			case Script.ORBS_UPDATE_SPEC:
+			case Script.ORBS_UPDATE_SPECENERGY:
+				return Orbs.SPEC_ORB_CONTAINER.getBackingId();//id - 3;
+			default:
+				return client.getIntStack()[1];
+		}
+	}
+
+	public void replaceOrbFrame(int scriptId)
+	{
+		Widget widget = client.getWidget(getOrbBackingByScriptId(scriptId));
+		if (widget == null)
+		{
+			return;
+		}
+
+		for (TargetWidget target : Orbs.SWAPPABLE_ORBS)
+		{
+			if (target.getBackingId() != widget.getId() || getDataOrbStyle(target).isVanilla())
+			{
+				continue;
+			}
+
+			if (widget.getSpriteId() == Sprite.FRAME)
+			{
+				widget.setSpriteId(Sprite.FRAME_SMALL);
+			}
+			else if (widget.getSpriteId() == Sprite.FRAME_HOVERED)
+			{
+				widget.setSpriteId(Sprite.FRAME_SMALL_HOVERED);
+			}
+		}
+	}
+
+	public void buildCompactDataOrbs(boolean reset)
+	{
+		for (TargetWidget target : Orbs.SWAPPABLE_ORBS)
+		{
+			final OrbDisplayMode mode = getDataOrbStyle(target);
+			final boolean enabled = !reset && !mode.isVanilla();
+
+			final int spriteId = enabled ? Sprite.FRAME_SMALL : Sprite.FRAME;
+
+			final int backingW = enabled ? ORB_HEIGHT : ORB_WIDTH;
+			final int backingX = enabled ? ORB_WIDTH - ORB_HEIGHT : 0;
+
+			final int buttonW = enabled ? backingW - 8 : ORB_WIDTH - 8;
+			final int buttonX = enabled ? backingX + 4 : 3;
+			final int buttonY = enabled ? 4 : 5;
+
+			Widget widget = client.getWidget(target.getComponentId());
+			if (widget != null)
+			{
+				Widget backing = client.getWidget(target.getBackingId());
+				if (backing == null)
+				{
+					return;
+				}
+
+				backing.setOriginalWidth(backingW);
+				backing.setOriginalX(backingX);
+				backing.setSpriteId(spriteId);
+				backing.revalidate();
+
+				Widget text = client.getWidget(target.getTextId());
+				if (text == null)
+				{
+					return;
+				}
+
+				text.setHidden(enabled);
+
+				Widget button = client.getWidget(target.getButtonId());
+				if (button == null)
+				{
+					return;
+				}
+				button.setOriginalWidth(buttonW);
+				button.setOriginalX(buttonX);
+				button.setOriginalY(buttonY);
+				button.revalidate();
+
+				Widget icon = client.getWidget(target.getIconId());
+				if (icon == null)
+				{
+					return;
+				}
+
+				icon.setHidden(enabled && !getDataOrbStyle(target).showsIcon());
+				icon.setOriginalY(reset || !getDataOrbStyle(target).isSmallBoth() || getDataOrbTextPos(target) != DEFAULT ? 4 : 2);
+				icon.revalidate();
 			}
 		}
 	}
