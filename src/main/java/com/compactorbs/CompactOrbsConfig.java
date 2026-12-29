@@ -311,7 +311,7 @@ public interface CompactOrbsConfig extends Config
 
 	@ConfigSection(
 		name = "Orb Options",
-		description = "Change the orbs style, text position, and text color",
+		description = "Change the orbs style, text position, and text color.",
 		closedByDefault = true,
 		position = 2
 	)
@@ -320,7 +320,7 @@ public interface CompactOrbsConfig extends Config
 	@ConfigItem(
 		keyName = ConfigKeys.ORB_OPTIONS_FONT_TYPE,
 		name = "Font",
-		description = "Change the font for the orb text, default: RuneScape Small",
+		description = "Change the font for the orb text, default: RuneScape Small.",
 		section = orb,
 		position = 0
 	)
@@ -334,8 +334,8 @@ public interface CompactOrbsConfig extends Config
 	@ConfigItem(
 		keyName = ConfigKeys.ORB_OPTIONS_TEXT_OPACITY,
 		name = "Text transparency",
-		description = "Adjust the transparency for all orb text <br>" +
-			"-Note: only applicable if a custom color isn't defined",
+		description = "Adjust the transparency for all orb text. <br>" +
+			"-Note: only applicable if a custom color isn't defined.",
 		section = orb,
 		position = 1
 	)
@@ -348,7 +348,7 @@ public interface CompactOrbsConfig extends Config
 	@ConfigItem(
 		keyName = ConfigKeys.ORB_OPTIONS_TEXT_OFFSET,
 		name = "Text offset",
-		description = "The gap between the orb and the text when repositioned (compact-only)",
+		description = "The gap between the orb and the text when repositioned (compact-only).",
 		section = orb,
 		position = 2
 	)
@@ -372,7 +372,7 @@ public interface CompactOrbsConfig extends Config
 	@ConfigItem(
 		keyName = ConfigKeys.ORB_OPTIONS_USE_CUSTOM_COLORS,
 		name = "Use custom colors",
-		description = "Overrides the orbs default colors with the color below if applicable",
+		description = "Overrides the orbs default colors with the color below if applicable.",
 		section = orb,
 		position = 4
 	)
@@ -392,14 +392,12 @@ public interface CompactOrbsConfig extends Config
 		section = orb,
 		position = 5
 	)
-	default void hpHeader()
-	{
-	}
+	void hpHeader();
 
 	@ConfigItem(
 		keyName = ConfigKeys.ORB_OPTIONS_HP_STYLE,
 		name = "Orb style",
-		description = "Change the style of the orb",
+		description = "Change the style of the orb.",
 		section = orb,
 		position = 6
 	)
@@ -411,7 +409,7 @@ public interface CompactOrbsConfig extends Config
 	@ConfigItem(
 		keyName = ConfigKeys.ORB_OPTIONS_HP_TEXT_POS,
 		name = "Text position",
-		description = "Change the orbs text position (compact-only)",
+		description = "Change the orbs text position (compact-only).",
 		section = orb,
 		position = 7
 	)
@@ -424,7 +422,7 @@ public interface CompactOrbsConfig extends Config
 	@ConfigItem(
 		keyName = ConfigKeys.ORB_OPTIONS_HP_TEXT_COL,
 		name = "Text color",
-		description = "Change the orbs text color (compact-only)",
+		description = "Change the orbs text color (compact-only).",
 		section = orb,
 		position = 8
 	)
@@ -444,14 +442,12 @@ public interface CompactOrbsConfig extends Config
 		section = orb,
 		position = 9
 	)
-	default void prayHeader()
-	{
-	}
+	void prayHeader();
 
 	@ConfigItem(
 		keyName = ConfigKeys.ORB_OPTIONS_PRAY_STYLE,
 		name = "Orb style",
-		description = "Change the style of the orb",
+		description = "Change the style of the orb.",
 		section = orb,
 		position = 10
 	)
@@ -463,7 +459,7 @@ public interface CompactOrbsConfig extends Config
 	@ConfigItem(
 		keyName = ConfigKeys.ORB_OPTIONS_PRAY_TEXT_POS,
 		name = "Text position",
-		description = "Change the orbs text position (compact-only)",
+		description = "Change the orbs text position (compact-only).",
 		section = orb,
 		position = 11
 	)
@@ -476,7 +472,7 @@ public interface CompactOrbsConfig extends Config
 	@ConfigItem(
 		keyName = ConfigKeys.ORB_OPTIONS_PRAY_TEXT_COL,
 		name = "Text color",
-		description = "Change the orbs text color (compact-only)",
+		description = "Change the orbs text color (compact-only).",
 		section = orb,
 		position = 12
 	)
@@ -484,6 +480,57 @@ public interface CompactOrbsConfig extends Config
 	{
 		return null;
 	}
+
+	@ConfigItem(
+		keyName = "prayerFlickHelper",
+		name = "Enable prayer flick helper",
+		description = "Show the prayer flick helper when praying.",
+		section = orb,
+		position = 13
+	)
+	default boolean enablePrayerFlickHelper()
+	{
+		return false;
+	}
+
+	@ConfigItem(
+		keyName = "prayerFlickHelperAlwaysOn",
+		name = "Always on",
+		description = "Show the prayer flick helper regardless of if you're praying or not.",
+		section = orb,
+		position = 14
+	)
+	default boolean prayerFlickAlwaysOn()
+	{
+		return false;
+	}
+
+	@Alpha
+	@ConfigItem(
+		keyName = "prayerFlickHelperColor",
+		name = "Pray flick helper color",
+		description = "Color of the flick helper on the prayer orb.",
+		section = orb,
+		position = 15
+	)
+	default Color prayerFlickColor()
+	{
+		return Color.CYAN;
+	}
+
+	@ConfigItem(
+		keyName = "prayerFlickWarning",
+		name = "<html><body style='color: #ff0000;'>" +
+			"<b><i>Note</i></b>: in the <b>Prayer</b> plugin, check <br>" +
+			"that the flick helper location is <br>" +
+			"<b><i>NOT</i></b> set to <b>Prayer Orb</b> or <b>Both</b><br>" +
+			"to avoid duplicates or misalignment." +
+			"</body></html>",
+		description = "",
+		section = orb,
+		position = 16
+	)
+	void prayerFlickHelperWarning();
 
 	@ConfigItem(
 		keyName = "runHeader",
@@ -494,18 +541,16 @@ public interface CompactOrbsConfig extends Config
 			"</body></html>",
 		description = "",
 		section = orb,
-		position = 13
+		position = 17
 	)
-	default void runHeader()
-	{
-	}
+	void runHeader();
 
 	@ConfigItem(
 		keyName = ConfigKeys.ORB_OPTIONS_RUN_STYLE,
 		name = "Orb style",
 		description = "Change the style of the orb",
 		section = orb,
-		position = 14
+		position = 18
 	)
 	default OrbDisplayMode dataOrbRunStyle()
 	{
@@ -517,7 +562,7 @@ public interface CompactOrbsConfig extends Config
 		name = "Text position",
 		description = "Change the orbs text position (compact-only)",
 		section = orb,
-		position = 15
+		position = 19
 	)
 	default OrbTextPosition dataOrbRunTextLocation()
 	{
@@ -530,7 +575,7 @@ public interface CompactOrbsConfig extends Config
 		name = "Text color",
 		description = "Change the orbs text color (compact-only)",
 		section = orb,
-		position = 16
+		position = 20
 	)
 	default Color dataOrbRunTextColor()
 	{
@@ -546,18 +591,16 @@ public interface CompactOrbsConfig extends Config
 			"</body></html>",
 		description = "",
 		section = orb,
-		position = 17
+		position = 21
 	)
-	default void specHeader()
-	{
-	}
+	void specHeader();
 
 	@ConfigItem(
 		keyName = ConfigKeys.ORB_OPTIONS_SPEC_STYLE,
 		name = "Orb style",
 		description = "Change the style of the orb",
 		section = orb,
-		position = 18
+		position = 22
 	)
 	default OrbDisplayMode dataOrbSpecStyle()
 	{
@@ -569,7 +612,7 @@ public interface CompactOrbsConfig extends Config
 		name = "Text position",
 		description = "Change the orbs text position (compact-only)",
 		section = orb,
-		position = 19
+		position = 23
 	)
 	default OrbTextPosition dataOrbSpecTextLocation()
 	{
@@ -582,7 +625,7 @@ public interface CompactOrbsConfig extends Config
 		name = "Text color",
 		description = "Change the orbs text color (compact-only)",
 		section = orb,
-		position = 20
+		position = 24
 	)
 	default Color dataOrbSpecTextColor()
 	{

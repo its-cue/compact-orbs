@@ -55,6 +55,7 @@ import com.compactorbs.widget.overlay.DetachedMinimap;
 import com.compactorbs.widget.overlay.DetachedOrb;
 import com.compactorbs.widget.overlay.SnapCorner;
 import com.compactorbs.widget.overlay.compact.OrbText;
+import com.compactorbs.widget.overlay.compact.PrayerFlickOverlay;
 import com.compactorbs.widget.overlay.spec.RegenMeterOverlay;
 import com.compactorbs.widget.overlay.spec.SpecTrackerListener;
 import com.compactorbs.widget.overlay.spec.SpecTrackerOrb;
@@ -178,6 +179,9 @@ public class CompactOrbsPlugin extends Plugin implements KeyListener
 	private SpecTrackerListener specTrackerListener;
 
 	@Inject
+	private PrayerFlickOverlay prayerFlickOverlay;
+
+	@Inject
 	private SpriteCache spriteCache;
 
 	@Inject
@@ -201,6 +205,8 @@ public class CompactOrbsPlugin extends Plugin implements KeyListener
 			specTrackerOrb.updateWorn();
 			specTrackerOrb.updateByLayout(overlayManager);
 		});
+
+		overlayManager.add(prayerFlickOverlay);
 
 		//floating layout
 		for (TargetWidget orb : CompactOrbsManager.FLOATING_TARGETS)
@@ -254,6 +260,8 @@ public class CompactOrbsPlugin extends Plugin implements KeyListener
 		);
 		manager.compactDataOrbs.clear();
 
+		overlayManager.remove(prayerFlickOverlay);
+
 		snapcorner.clear();
 		keyManager.unregisterKeyListener(this);
 		mouseManager.unregisterMouseListener(dragListener);
@@ -271,6 +279,11 @@ public class CompactOrbsPlugin extends Plugin implements KeyListener
 	@Subscribe
 	public void onGameTick(GameTick event)
 	{
+		if (config.enablePrayerFlickHelper())
+		{
+			prayerFlickOverlay.onTick();
+		}
+
 		if (manager.firstGameTick)
 		{
 			manager.ticksSinceSraDecay = RegenMeter.SPEC_REGEN_TICKS;
