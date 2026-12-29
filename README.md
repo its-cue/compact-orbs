@@ -7,22 +7,17 @@
 
 # What's New
 
-### v2.0.6: Spec QoL
-- Display an orb to track stacks and special attack energy.
-    - supported spec types: `Soulreaper Axe`, `Rondache`, and `Spec Energy`
-    - customize the tracker orbs color based on supported spec types (can also be applied to the native spec orb)
-    - selectable orb size: `Original` or `Small`
-        - small options include; `text-only`, `icon-only`, or `both`
-    - customize the displayed texts; color, shadow color, and shadow-type (original or outlined)
-    - compatible with resource packs
-    - drag to reposition (can be repositioned separately across: `fixed`, `resizable (vanilla)`, `compact-view`)
-    - **other**:
-        - option to hide the native spec bar meter
-        - **recommended**: disable the `Regeneration Meter` plugins spec meter when using: `Show spec regen meter`
+### v2.1.5: Orb Options
+- Choose between a few `compact-styles` for each orb, similar to the spec tracker - if left as `default`, no styling will be applied.
+  - supported: `hp`, `prayer`, `run`, `spec`
+  - styles: `default`, `compact-text`, `compact-icon`, `compact-both`
+  - customizable font type, size and text color
+  - customize where the text is positioned: `default`, `above`, `below`, `left`, `right`
+    - an offset is available for more fine-tuning in the config section
+  - **partial support for `compact-layouts`**, using `custom` or `floating` is preferred
 
-  ![](https://imgur.com/S1gJAyt.gif)
-
-> inspired by the plugin: [Soulreaper Axe QoL](https://runelite.net/plugin-hub/show/soulreaper-axe-qol) by `seacelery`
+  #### Styles:
+    ![](https://imgur.com/FOMGVpD.png)
 
 ---
 # Layout
@@ -157,6 +152,28 @@
   - utility orbs: [`world-map`, `wiki`, `toggle-button`, `store`, `activity`, `xp`]
 
   ![](https://imgur.com/yV0XRkB.png)
+
+<br/>
+
+---
+
+# Spec Tracker
+- Display an orb to track stacks and special attack energy.
+    - supported spec types: `Soulreaper Axe`, `Rondache`, and `Spec Energy`
+    - customize the tracker orbs color based on supported spec types (can also be applied to the native spec orb)
+    - selectable orb size: `Original` or `Small`
+        - small options include; `text-only`, `icon-only`, or `both`
+    - customize the displayed texts; color, shadow color, and shadow-type (original or outlined)
+    - compatible with resource packs
+    - drag to reposition
+      - can be repositioned separately across: `fixed`, `resizable (vanilla)`, and `compact-view`
+    - **other**:
+        - option to hide the native spec bar meter
+        - **recommended**: disable the `Regeneration Meter` plugins spec meter when using: `Show spec regen meter`
+
+  ![](https://imgur.com/S1gJAyt.gif)
+
+> inspired by the plugin: [Soulreaper Axe QoL](https://runelite.net/plugin-hub/show/soulreaper-axe-qol) by `seacelery`
 
 ---
 
