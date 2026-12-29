@@ -102,9 +102,12 @@ public class OrbText extends Overlay
 			Widget parent = getParent();
 			if (parent != null)
 			{
+				final boolean noOffset = manager.isCompactLayout() || manager.isFixedMode() ||
+					(manager.isFloating() && manager.showLayoutWhenMinimapIsHidden() && manager.isMinimapHidden());
+
+				final int offsetY = noOffset ? 0 : Layout.ORBS_CONTAINER_OFFSET_Y;
 				curX = parent.getRelativeX() + manager.getLayoutXOffset();
-				curY = parent.getRelativeY() + manager.getLayoutYOffset()
-					+ (manager.isCompactLayout() || manager.isFixedMode() ? 0 : Layout.ORBS_CONTAINER_OFFSET_Y);
+				curY = parent.getRelativeY() + manager.getLayoutYOffset() + offsetY;
 			}
 		}
 

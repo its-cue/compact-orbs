@@ -333,8 +333,8 @@ public interface CompactOrbsConfig extends Config
 	@Units(Units.PERCENT)
 	@ConfigItem(
 		keyName = ConfigKeys.ORB_OPTIONS_TEXT_OPACITY,
-		name = "Text transparency",
-		description = "Adjust the transparency for all orb text. <br>" +
+		name = "Text opacity",
+		description = "Adjust the opacity for all orb text. <br>" +
 			"-Note: only applicable if a custom color isn't defined.",
 		section = orb,
 		position = 1
@@ -385,7 +385,7 @@ public interface CompactOrbsConfig extends Config
 		keyName = "hpHeader",
 		name = "<html><body style='width: 160px; color: #ffffff;'>" +
 			LINE +
-			"<div style='text-align: center; margin-top: 4px; margin-bottom: 4px;'>Hitpoints</div>" +
+			"<div style='text-align: center; margin-top: 4px; margin-bottom: 4px;'><font color='#dc8a00'>Hitpoints</font></div>" +
 			LINE +
 			"</body></html>",
 		description = "",
@@ -435,7 +435,7 @@ public interface CompactOrbsConfig extends Config
 		keyName = "prayHeader",
 		name = "<html><body style='width: 160px; color: #ffffff;'>" +
 			LINE +
-			"<div style='text-align: center; margin-top: 4px; margin-bottom: 4px;'>Prayer</div>" +
+			"<div style='text-align: center; margin-top: 4px; margin-bottom: 4px;'><font color='#dc8a00'>Prayer</font></div>" +
 			LINE +
 			"</body></html>",
 		description = "",
@@ -508,7 +508,7 @@ public interface CompactOrbsConfig extends Config
 	@Alpha
 	@ConfigItem(
 		keyName = "prayerFlickHelperColor",
-		name = "Pray flick helper color",
+		name = "Pray flick color",
 		description = "Color of the flick helper on the prayer orb.",
 		section = orb,
 		position = 15
@@ -536,7 +536,7 @@ public interface CompactOrbsConfig extends Config
 		keyName = "runHeader",
 		name = "<html><body style='width: 160px; color: #ffffff;'>" +
 			LINE +
-			"<div style='text-align: center; margin-top: 4px; margin-bottom: 4px;'>Run Energy</div>" +
+			"<div style='text-align: center; margin-top: 4px; margin-bottom: 4px;'><font color='#dc8a00'>Run Energy</font></div>" +
 			LINE +
 			"</body></html>",
 		description = "",
@@ -586,7 +586,7 @@ public interface CompactOrbsConfig extends Config
 		keyName = "specHeader",
 		name = "<html><body style='width: 160px; color: #ffffff;'>" +
 			LINE +
-			"<div style='text-align: center; margin-top: 4px; margin-bottom: 4px;'>Spec Energy</div>" +
+			"<div style='text-align: center; margin-top: 4px; margin-bottom: 4px;'><font color='#dc8a00'>Spec Energy</font></div>" +
 			LINE +
 			"</body></html>",
 		description = "",
