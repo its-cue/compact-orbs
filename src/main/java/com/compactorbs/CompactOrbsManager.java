@@ -1841,9 +1841,9 @@ public class CompactOrbsManager
 			//should use sparingly after this (no1 likes spam...)
 			final String VERSION_NOTICE =
 				" updated to version: " +
-					ChatMessage.highlight(ConfigGroup.CURRENT_VERSION) + ": bugfixes(1)";
+					ChatMessage.highlight(ConfigGroup.CURRENT_VERSION) + ": ";
 
-			final String VERSION_UPDATE = " - the Spec tracker now supports separate positions across; fixed, resizable (vanilla), and compact-view";
+			final String VERSION_UPDATE = " - added options for round data orbs without panels (under 'Orb Options')";
 
 			chatMessage.sendMessage(VERSION_NOTICE, true);
 			chatMessage.sendMessage(VERSION_UPDATE, false);
