@@ -395,6 +395,10 @@ public class CompactOrbsPlugin extends Plugin implements KeyListener
 			case Script.ORBS_UPDATE_SPEC:
 				//compact data orbs
 				manager.replaceOrbFrame(scriptId);
+				if (manager.enableNoClickThrough && scriptId != Script.GRAPHIC_SWAPPER)
+				{
+					manager.updateNoClickThrough();
+				}
 				break;
 
 			case Script.TOPLEVEL_SUBCHANGE:
