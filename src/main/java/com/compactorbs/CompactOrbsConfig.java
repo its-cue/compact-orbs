@@ -483,7 +483,7 @@ public interface CompactOrbsConfig extends Config
 
 	@ConfigItem(
 		keyName = "prayerFlickHelper",
-		name = "Enable prayer flick helper",
+		name = "Enable flick helper",
 		description = "Show the prayer flick helper when praying.",
 		section = orb,
 		position = 13
@@ -508,7 +508,7 @@ public interface CompactOrbsConfig extends Config
 	@Alpha
 	@ConfigItem(
 		keyName = "prayerFlickHelperColor",
-		name = "Pray flick color",
+		name = "Flick helper color",
 		description = "Color of the flick helper on the prayer orb.",
 		section = orb,
 		position = 15
@@ -519,18 +519,45 @@ public interface CompactOrbsConfig extends Config
 	}
 
 	@ConfigItem(
-		keyName = "prayerFlickWarning",
-		name = "<html><body style='color: #ff0000;'>" +
-			"<b><i>Note</i></b>: in the <b>Prayer</b> plugin, check <br>" +
-			"that the flick helper location is <br>" +
-			"<b><i>NOT</i></b> set to <b>Prayer Orb</b> or <b>Both</b><br>" +
-			"to avoid duplicates or misalignment." +
-			"</body></html>",
-		description = "",
+		keyName = "prayerDoseIndicator",
+		name = "Enable dose indicator",
+		description = "Enables the prayer dose indicator.",
 		section = orb,
 		position = 16
 	)
-	void prayerFlickHelperWarning();
+	default boolean enablePrayerDoseIndicator()
+	{
+		return false;
+	}
+
+	@Alpha
+	@ConfigItem(
+		keyName = "prayerDoseOrbStartColor",
+		name = "Dose indicator color",
+		description = "Color of the flashing ring around the prayer orb when a potion should be drank.",
+		section = orb,
+		position = 17
+	)
+	default Color prayerDoseOrbStartColor()
+	{
+		return Color.CYAN;
+	}
+
+	@ConfigItem(
+		keyName = "prayerOverlayWarning",
+		name = "<html><body style='width: 160px; color: #ff0000;'>" +
+			"<b><i>Recommended</i></b>: <br>" +
+			"&nbsp;In the <b>Prayer</b> plugin settings: <br>" +
+			"&nbsp;-Disable <b>Prayer dose indicator</b> <br>" +
+			"&nbsp;-Select any flick location besides </br>" +
+			"&nbsp;&nbsp;<b>Prayer Orb</b> or <b>Both</b>" +
+			"</body></html>",
+
+		description = "",
+		section = orb,
+		position = 18
+	)
+	void prayerOverlayWarning();
 
 	@ConfigItem(
 		keyName = "runHeader",
@@ -541,7 +568,7 @@ public interface CompactOrbsConfig extends Config
 			"</body></html>",
 		description = "",
 		section = orb,
-		position = 17
+		position = 19
 	)
 	void runHeader();
 
@@ -550,7 +577,7 @@ public interface CompactOrbsConfig extends Config
 		name = "Orb style",
 		description = "Change the style of the orb",
 		section = orb,
-		position = 18
+		position = 20
 	)
 	default OrbDisplayMode dataOrbRunStyle()
 	{
@@ -562,7 +589,7 @@ public interface CompactOrbsConfig extends Config
 		name = "Text position",
 		description = "Change the orbs text position (compact-only)",
 		section = orb,
-		position = 19
+		position = 21
 	)
 	default OrbTextPosition dataOrbRunTextLocation()
 	{
@@ -575,7 +602,7 @@ public interface CompactOrbsConfig extends Config
 		name = "Text color",
 		description = "Change the orbs text color (compact-only)",
 		section = orb,
-		position = 20
+		position = 22
 	)
 	default Color dataOrbRunTextColor()
 	{
@@ -591,7 +618,7 @@ public interface CompactOrbsConfig extends Config
 			"</body></html>",
 		description = "",
 		section = orb,
-		position = 21
+		position = 23
 	)
 	void specHeader();
 
@@ -600,7 +627,7 @@ public interface CompactOrbsConfig extends Config
 		name = "Orb style",
 		description = "Change the style of the orb",
 		section = orb,
-		position = 22
+		position = 24
 	)
 	default OrbDisplayMode dataOrbSpecStyle()
 	{
@@ -612,7 +639,7 @@ public interface CompactOrbsConfig extends Config
 		name = "Text position",
 		description = "Change the orbs text position (compact-only)",
 		section = orb,
-		position = 23
+		position = 25
 	)
 	default OrbTextPosition dataOrbSpecTextLocation()
 	{
@@ -625,7 +652,7 @@ public interface CompactOrbsConfig extends Config
 		name = "Text color",
 		description = "Change the orbs text color (compact-only)",
 		section = orb,
-		position = 24
+		position = 26
 	)
 	default Color dataOrbSpecTextColor()
 	{

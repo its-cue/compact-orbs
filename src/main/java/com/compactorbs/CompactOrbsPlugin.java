@@ -55,6 +55,7 @@ import com.compactorbs.widget.overlay.DetachedMinimap;
 import com.compactorbs.widget.overlay.DetachedOrb;
 import com.compactorbs.widget.overlay.SnapCorner;
 import com.compactorbs.widget.overlay.compact.OrbText;
+import com.compactorbs.widget.overlay.compact.PrayerDoseOverlay;
 import com.compactorbs.widget.overlay.compact.PrayerFlickOverlay;
 import com.compactorbs.widget.overlay.spec.RegenMeterOverlay;
 import com.compactorbs.widget.overlay.spec.SpecTrackerListener;
@@ -182,6 +183,9 @@ public class CompactOrbsPlugin extends Plugin implements KeyListener
 	private PrayerFlickOverlay prayerFlickOverlay;
 
 	@Inject
+	private PrayerDoseOverlay prayerDoseOverlay;
+
+	@Inject
 	private SpriteCache spriteCache;
 
 	@Inject
@@ -207,6 +211,7 @@ public class CompactOrbsPlugin extends Plugin implements KeyListener
 		});
 
 		overlayManager.add(prayerFlickOverlay);
+		overlayManager.add(prayerDoseOverlay);
 
 		//floating layout
 		for (TargetWidget orb : CompactOrbsManager.FLOATING_TARGETS)
@@ -248,6 +253,9 @@ public class CompactOrbsPlugin extends Plugin implements KeyListener
 		specTrackerOrb.redraw();
 		overlayManager.remove(specTrackerOrb);
 
+		overlayManager.remove(prayerFlickOverlay);
+		overlayManager.remove(prayerDoseOverlay);
+
 		//floating layout
 		manager.floatingOverlay.values().forEach(overlay ->
 			overlayManager.remove(overlay)
@@ -259,8 +267,6 @@ public class CompactOrbsPlugin extends Plugin implements KeyListener
 			overlayManager.remove(overlay)
 		);
 		manager.compactDataOrbs.clear();
-
-		overlayManager.remove(prayerFlickOverlay);
 
 		snapcorner.clear();
 		keyManager.unregisterKeyListener(this);
@@ -282,6 +288,11 @@ public class CompactOrbsPlugin extends Plugin implements KeyListener
 		if (config.enablePrayerFlickHelper())
 		{
 			prayerFlickOverlay.onTick();
+		}
+
+		if (config.enablePrayerDoseIndicator())
+		{
+			prayerDoseOverlay.onTick();
 		}
 
 		if (manager.firstGameTick)
@@ -474,7 +485,14 @@ public class CompactOrbsPlugin extends Plugin implements KeyListener
 	@Subscribe
 	public void onItemContainerChanged(ItemContainerChanged event)
 	{
-		if (event.getContainerId() == InventoryID.WORN)
+		if (event.getContainerId() == InventoryID.INV)
+		{
+			if (config.enablePrayerDoseIndicator())
+			{
+				prayerDoseOverlay.updatePotionBonus(event.getItemContainer(), client.getItemContainer(InventoryID.WORN));
+			}
+		}
+		else if (event.getContainerId() == InventoryID.WORN)
 		{
 			specTrackerOrb.updateWorn();
 
