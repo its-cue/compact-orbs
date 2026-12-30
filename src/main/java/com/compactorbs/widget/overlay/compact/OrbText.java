@@ -106,8 +106,9 @@ public class OrbText extends Overlay
 					(manager.isFloating() && manager.showLayoutWhenMinimapIsHidden() && manager.isMinimapHidden());
 
 				final int offsetY = noOffset ? 0 : Layout.ORBS_CONTAINER_OFFSET_Y;
+				final int verticalOffset = manager.isMinimapHidden() ? manager.clampVerticalY() : 0;
 				curX = parent.getRelativeX() + manager.getLayoutXOffset();
-				curY = parent.getRelativeY() + manager.getLayoutYOffset() + offsetY;
+				curY = parent.getRelativeY() + (manager.getLayoutYOffset() - verticalOffset) + offsetY;
 			}
 		}
 
